@@ -116,7 +116,7 @@ export default function HeritageSiteDetailPage({ params }: HeritageSiteDetailPag
             <dl className="flex flex-col gap-4">
               {site.visitorInfo.map((item) => (
                 <div key={item.label}>
-                  <dt className="text-xs font-medium text-text-muted mb-1">{item.label}</dt>
+                  <dt className="text-xs font-medium text-text-secondary mb-1">{item.label}</dt>
                   <dd className="text-sm text-text-primary">{item.value}</dd>
                 </div>
               ))}
@@ -137,7 +137,7 @@ export default function HeritageSiteDetailPage({ params }: HeritageSiteDetailPag
                 name: relatedSite.name,
                 location: relatedSite.location,
                 description: relatedSite.description,
-                imageSrc: relatedSite.image,
+                imageSrc: relatedSite.thumbnail,
                 imageAlt: relatedSite.imageAlt,
                 categoryLabel: relatedSite.categoryLabel,
               }))}

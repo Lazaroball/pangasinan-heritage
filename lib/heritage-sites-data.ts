@@ -12,7 +12,8 @@ export interface HeritageSite {
   category: HeritageCategory;
   categoryLabel: string;
   description: string; // short card description
-  image: string;
+  image: string; // full-size image (detail page, hero)
+  thumbnail: string; // small image for cards (faster on mobile data)
   imageAlt: string;
   intro: string; // detail page lead paragraph
   about: string; // detail page "about" section
@@ -30,7 +31,8 @@ export const heritageSites: HeritageSite[] = [
     categoryLabel: "Natural Wonder",
     description:
       "Discover the breathtaking island formations and crystal-clear waters of one of Pangasinan's most iconic natural attractions.",
-    image: "/images/hundred-islands.jpg",
+    image: "/images/hundred-islands.webp",
+    thumbnail: "/images/hundred-islands-sm.webp",
     imageAlt:
       "Aerial view of limestone islands and turquoise water at Hundred Islands National Park, Alaminos, Pangasinan",
     intro:
@@ -60,7 +62,8 @@ export const heritageSites: HeritageSite[] = [
     categoryLabel: "Historical Landmark",
     description:
       "Experience one of Pangasinan's historic landmarks overlooking the beautiful coastline of Bolinao.",
-    image: "/images/cape-bolinao.jpg",
+    image: "/images/cape-bolinao.webp",
+    thumbnail: "/images/cape-bolinao-sm.webp",
     imageAlt:
       "The white Cape Bolinao Lighthouse standing on a coastal hill overlooking the sea in Bolinao, Pangasinan",
     intro:
@@ -90,7 +93,8 @@ export const heritageSites: HeritageSite[] = [
     categoryLabel: "Natural Spring",
     description:
       "Relax and experience the natural geothermal waters surrounded by Pangasinan's beautiful landscape.",
-    image: "/images/balungao-hot-spring.jpg",
+    image: "/images/balungao-hot-spring.webp",
+    thumbnail: "/images/balungao-hot-spring-sm.webp",
     imageAlt:
       "Natural geothermal hot spring pools surrounded by lush greenery in Balungao, Pangasinan",
     intro:

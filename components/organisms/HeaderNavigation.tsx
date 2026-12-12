@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NavigationItem } from "@/components/molecules/NavigationItem";
@@ -14,9 +14,21 @@ const navLinks = [
   { href: "/about", label: "About" },
 ];
 
+// With trailingSlash: true, paths look like "/about/"; compare without the slash.
+function normalize(path: string) {
+  return path.length > 1 ? path.replace(/\/$/, "") : path;
+}
+
 export function HeaderNavigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = normalize(usePathname() ?? "/");
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
+  // Close the mobile menu whenever the page changes (link click or search).
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur border-b border-border">
@@ -31,7 +43,7 @@ export function HeaderNavigation() {
 
         <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <NavigationItem key={link.href} {...link} active={pathname === link.href} />
+            <NavigationItem key={link.href} {...link} active={isActive(link.href)} />
           ))}
         </nav>
 
@@ -63,7 +75,7 @@ export function HeaderNavigation() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                aria-current={pathname === link.href ? "page" : undefined}
+                aria-current={isActive(link.href) ? "page" : undefined}
                 className="py-3 text-base font-medium text-primary-dark border-b border-border last:border-b-0
                            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
               >

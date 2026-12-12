@@ -1,9 +1,11 @@
+# Builds the static site (Next.js SSG -> /out) and publishes it to GitHub Pages
+# on every push to the main branch.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: # lets you re-run it from the Actions tab
 
 permissions:
   contents: read
@@ -37,6 +39,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
+          # "/<repo-name>" for project sites, "" for <username>.github.io
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
 

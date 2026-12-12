@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { HeroSlideshow } from "@/components/organisms/HeroSlideshow";
 import { Typography } from "@/components/atoms/Typography";
-import { Button } from "@/components/atoms/Button";
+import { ButtonLink } from "@/components/atoms/Button";
 
 export function Hero() {
   return (
@@ -21,16 +20,12 @@ export function Hero() {
             Explore the province&apos;s iconic destinations, cultural treasures, and natural wonders.
           </Typography>
           <div className="flex flex-col sm:flex-row gap-3">
-            <Link href="/heritage-sites">
-              <Button variant="primary" className="w-full sm:w-auto">
-                Explore Heritage Sites
-              </Button>
-            </Link>
-            <Link href="/destinations">
-              <Button variant="outline" className="w-full sm:w-auto">
-                Discover Destinations
-              </Button>
-            </Link>
+            <ButtonLink href="/heritage-sites" variant="primary" className="w-full sm:w-auto">
+              Explore Heritage Sites
+            </ButtonLink>
+            <ButtonLink href="/destinations" variant="outline" className="w-full sm:w-auto">
+              Discover Destinations
+            </ButtonLink>
           </div>
         </div>
       </div>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Hero } from "@/components/organisms/Hero";
 import { HeritageGrid } from "@/components/organisms/HeritageGrid";
 import { FeatureCard } from "@/components/molecules/FeatureCard";
@@ -55,7 +54,7 @@ export default function HomePage() {
               name: site.name,
               location: site.location,
               description: site.description,
-              imageSrc: site.image,
+              imageSrc: site.thumbnail,
               imageAlt: site.imageAlt,
               categoryLabel: site.categoryLabel,
               priority: index === 0,

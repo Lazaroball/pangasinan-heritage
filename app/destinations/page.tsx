@@ -16,7 +16,7 @@ function toCardProps(sites: typeof heritageSites) {
     name: site.name,
     location: site.location,
     description: site.description,
-    imageSrc: site.image,
+    imageSrc: site.thumbnail,
     imageAlt: site.imageAlt,
     categoryLabel: site.categoryLabel,
     priority: index === 0,

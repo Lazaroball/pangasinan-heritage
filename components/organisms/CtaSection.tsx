@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { Typography } from "@/components/atoms/Typography";
-import { Button } from "@/components/atoms/Button";
+import { ButtonLink } from "@/components/atoms/Button";
 
 interface CtaSectionProps {
   title: string;
@@ -19,9 +18,9 @@ export function CtaSection({ title, description, ctaLabel, ctaHref }: CtaSection
         <Typography variant="body" className="max-w-xl mb-8">
           {description}
         </Typography>
-        <Link href={ctaHref}>
-          <Button variant="primary">{ctaLabel}</Button>
-        </Link>
+        <ButtonLink href={ctaHref} variant="primary">
+          {ctaLabel}
+        </ButtonLink>
       </div>
     </section>
   );

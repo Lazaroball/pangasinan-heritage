@@ -20,7 +20,12 @@ interface IconProps extends SVGProps<SVGSVGElement> {
 }
 
 const paths: Record<IconName, ReactChildrenPaths> = {
-  search: <circle cx="11" cy="11" r="7" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   "arrow-right": <path d="M5 12h14M13 6l6 6-6 6" />,
