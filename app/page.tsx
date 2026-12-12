@@ -1,101 +1,91 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Hero } from "@/components/organisms/Hero";
+import { HeritageGrid } from "@/components/organisms/HeritageGrid";
+import { FeatureCard } from "@/components/molecules/FeatureCard";
+import { CtaSection } from "@/components/organisms/CtaSection";
+import { Typography } from "@/components/atoms/Typography";
+import { heritageSites } from "@/lib/heritage-sites-data";
 
-export default function Home() {
+const benefits = [
+  {
+    icon: "mountain" as const,
+    title: "Natural Wonders",
+    description:
+      "From the island-studded Lingayen Gulf to inland hot springs, explore landscapes shaped over centuries.",
+  },
+  {
+    icon: "leaf" as const,
+    title: "Cultural Heritage",
+    description:
+      "Discover landmarks and traditions that reflect Pangasinan's long history along the coast.",
+  },
+  {
+    icon: "camera" as const,
+    title: "Local Experiences",
+    description:
+      "Meet the communities and local guides who welcome visitors to their islands, towns, and springs.",
+  },
+  {
+    icon: "waves" as const,
+    title: "Sustainable Tourism",
+    description:
+      "Many sites are community-managed, keeping tourism connected to conservation of the coastline and forests.",
+  },
+];
+
+export default function HomePage() {
+  const featured = heritageSites;
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <>
+      <Hero />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <section className="bg-background py-16 md:py-24">
+        <div className="max-w-content mx-auto px-4 md:px-8">
+          <Typography variant="h2" className="mb-3">
+            Explore Pangasinan
+          </Typography>
+          <Typography variant="body" className="max-w-2xl mb-10 md:mb-14">
+            From island-studded coastlines to century-old landmarks, these are the places
+            that define the province&apos;s natural and cultural character.
+          </Typography>
+          <HeritageGrid
+            items={featured.map((site, index) => ({
+              slug: site.slug,
+              name: site.name,
+              location: site.location,
+              description: site.description,
+              imageSrc: site.image,
+              imageAlt: site.imageAlt,
+              categoryLabel: site.categoryLabel,
+              priority: index === 0,
+            }))}
+          />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      <section className="bg-mint/40 py-16 md:py-24">
+        <div className="max-w-content mx-auto px-4 md:px-8">
+          <Typography variant="h2" className="mb-3">
+            Why Explore Pangasinan?
+          </Typography>
+          <Typography variant="body" className="max-w-2xl mb-10 md:mb-14">
+            A province where nature, culture, and community come together.
+          </Typography>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {benefits.map((benefit) => (
+              <FeatureCard key={benefit.title} {...benefit} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaSection
+        title="Plan your next trip around Pangasinan"
+        description="Browse the full list of destinations, from island beaches to cultural landmarks and quiet nature spots."
+        ctaLabel="Discover Destinations"
+        ctaHref="/destinations"
+      />
+    </>
   );
 }
